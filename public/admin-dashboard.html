@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WECL - Painel do Administrador</title>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;600;700&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="./assets/images/favicon-pro.ico">
+</head>
+<body class="dashboard dashboard-admin">
+
+<header>
+  <a href="." class="logo"><img src="./assets/images/wecl-emblem.png" alt="WECL Logo"></a>
+  <nav>
+    <a href=".">Site</a>
+    <a href="#" id="btnLogout">Sair</a>
+  </nav>
+</header>
+
+<div class="dash-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="user-info">
+      <div class="avatar">👑</div>
+      <h3 id="sidebarNome">Administrador</h3>
+      <span>Admin</span>
+    </div>
+    <nav>
+      <div class="section-label">Visão Geral</div>
+      <a href="#" class="active" data-tab="overview"><span class="icon">📊</span> Dashboard</a>
+
+      <div class="section-label">Gestão</div>
+      <a href="#" data-tab="usuarios"><span class="icon">👥</span> Usuários</a>
+      <a href="#" data-tab="associacoes"><span class="icon">🏫</span> Associações</a>
+      <a href="#" data-tab="eventos"><span class="icon">🏆</span> Eventos</a>
+      <a href="#" data-tab="ranking"><span class="icon">📈</span> World Combat Rankings</a>
+      <a href="#" data-tab="validacoes"><span class="icon">✅</span> Validações</a>
+    </nav>
+  </aside>
+
+  <!-- CONTEÚDO -->
+  <main class="dash-content">
+
+    <!-- ===== OVERVIEW ===== -->
+    <div class="tab-content active" id="tab-overview">
+      <h1>PAINEL ADMINISTRATIVO</h1>
+      <p class="breadcrumb">Visão geral do sistema WECL</p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total de Usuários</div>
+          <div class="stat-value" id="statUsuarios">—</div>
+          <div class="stat-sub">cadastrados</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Eventos Ativos</div>
+          <div class="stat-value" id="statEventos">—</div>
+          <div class="stat-sub">competições</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Inscrições</div>
+          <div class="stat-value" id="statInscricoes">—</div>
+          <div class="stat-sub">total</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Validações</div>
+          <div class="stat-value" id="statValidacoes">—</div>
+          <div class="stat-sub">pendentes</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><h2>⚡ Atividade Recente</h2></div>
+        <div class="panel-body">
+          <div id="atividadeRecente" class="empty-state"><div class="icon">📋</div>Carregando atividades...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== USUÁRIOS ===== -->
+    <div class="tab-content" id="tab-usuarios">
+      <h1>GESTÃO DE USUÁRIOS</h1>
+      <p class="breadcrumb">Gerencie todos os cadastros da plataforma</p>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Todos os Usuários</h2>
+          <div style="display:flex;gap:8px;">
+            <select id="filtroTipoUsuario" style="background:#1a1a1a;border:1px solid #2a2a2a;color:#eee;padding:6px 10px;border-radius:4px;font-size:13px;">
+              <option value="">Todos os tipos</option>
+              <option value="lutador">Lutadores</option>
+              <option value="treinador">Treinadores</option>
+              <option value="arbitro">Árbitros</option>
+              <option value="seguranca">Segurança</option>
+              <option value="empresa">Empresas</option>
+              <option value="academia">Academias</option>
+            </select>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="search-bar">
+            <input type="text" id="buscaUsuario" placeholder="Buscar por nome ou email...">
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>Tipo</th>
+                <th>País</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaUsuarios">
+              <tr><td colspan="6" class="empty-state">Carregando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ASSOCIAÇÕES ===== -->
+    <div class="tab-content" id="tab-associacoes">
+      <h1>ASSOCIAÇÕES</h1>
+      <p class="breadcrumb">Vincule atletas/treinadores a academias e empresas</p>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Criar Associação</h2>
+        </div>
+        <div class="panel-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Academia / Empresa</label>
+              <select id="assocEmpresa">
+                <option value="">Selecione...</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Atleta / Treinador</label>
+              <select id="assocAtleta">
+                <option value="">Selecione...</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-sm btn-primary" onclick="criarAssociacao()">Associar</button>
+          </div>
+          <p id="assocMsg" style="margin-top:10px;font-size:13px;display:none;"></p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><h2>Associações Ativas</h2></div>
+        <div class="panel-body">
+          <table>
+            <thead>
+              <tr><th>Atleta / Membro</th><th>Tipo</th><th>Academia / Empresa</th><th>Data</th><th>Ação</th></tr>
+            </thead>
+            <tbody id="tabelaAssociacoes">
+              <tr><td colspan="5" class="empty-state">Carregando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== EVENTOS ===== -->
+    <div class="tab-content" id="tab-eventos">
+      <h1>GESTÃO DE EVENTOS</h1>
+      <p class="breadcrumb">Crie e gerencie competições</p>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Criar Novo Evento</h2>
+        </div>
+        <div class="panel-body">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label>Nome do Evento</label>
+              <input type="text" id="eventoNome" placeholder="Ex: Copa WECL 2025">
+            </div>
+            <div class="form-group full">
+              <label>Descrição</label>
+              <textarea id="eventoDesc" rows="3" placeholder="Descreva o evento..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Data do Evento</label>
+              <input type="date" id="eventoData">
+            </div>
+            <div class="form-group">
+              <label>Local</label>
+              <input type="text" id="eventoLocal" placeholder="Ex: São Paulo - SP">
+            </div>
+            <div class="form-group">
+              <label>Máx. Participantes</label>
+              <input type="number" id="eventoMax" placeholder="100">
+            </div>
+            <div class="form-group">
+              <label>Preço (USD)</label>
+              <input type="number" id="eventoPreco" placeholder="0.00" step="0.01">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-sm btn-primary" onclick="criarEvento()">Criar Evento</button>
+          </div>
+          <p id="eventoMsg" style="margin-top:10px;font-size:13px;display:none;"></p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><h2>Eventos Cadastrados</h2></div>
+        <div class="panel-body">
+          <table>
+            <thead>
+              <tr><th>Nome</th><th>Data</th><th>Local</th><th>Vagas</th><th>Preço</th><th>Status</th><th>Ações</th></tr>
+            </thead>
+            <tbody id="tabelaEventos">
+              <tr><td colspan="7" class="empty-state">Carregando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== RANKING ===== -->
+    <div class="tab-content" id="tab-ranking">
+      <h1>GESTÃO DO WORLD COMBAT RANKINGS</h1>
+      <p class="breadcrumb">Ajuste pontuações dos atletas manualmente</p>
+
+      <div class="panel">
+        <div class="panel-header"><h2>World Combat Rankings Geral</h2></div>
+        <div class="panel-body">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Atleta</th><th>Tipo</th><th>País</th><th>Pontos</th><th>V/D</th><th>Ajustar</th></tr>
+            </thead>
+            <tbody id="tabelaRankingAdmin">
+              <tr><td colspan="7" class="empty-state">Carregando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== VALIDAÇÕES ===== -->
+    <div class="tab-content" id="tab-validacoes">
+      <h1>VALIDAÇÕES PENDENTES</h1>
+      <p class="breadcrumb">Analise e aprove as submissões de lutas dos atletas</p>
+
+      <div class="panel">
+        <div class="panel-header"><h2>Submissões aguardando análise</h2></div>
+        <div class="panel-body">
+          <div id="listaValidacoes">
+            <div class="empty-state"><div class="icon">📂</div>Nenhuma submissão pendente no momento.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- MODAL EDITAR USUÁRIO -->
+<div class="modal-overlay" id="modalUsuario">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Editar Usuário</h3>
+      <button onclick="fecharModal('modalUsuario')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="editUserId">
+      <div class="form-grid">
+        <div class="form-group"><label>Nome</label><input type="text" id="editNome"></div>
+        <div class="form-group"><label>Email</label><input type="email" id="editEmail"></div>
+        <div class="form-group"><label>Tipo</label>
+          <select id="editTipo">
+            <option value="lutador">Lutador</option>
+            <option value="treinador">Treinador</option>
+            <option value="arbitro">Árbitro</option>
+            <option value="seguranca">Segurança</option>
+            <option value="empresa">Empresa</option>
+            <option value="academia">Academia</option>
+          </select>
+        </div>
+        <div class="form-group"><label>País</label><input type="text" id="editPais"></div>
+        <div class="form-group"><label>Status</label>
+          <select id="editAtivo">
+            <option value="1">Ativo</option>
+            <option value="0">Inativo</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn-sm btn-primary" onclick="salvarUsuario()">Salvar</button>
+        <button class="btn-sm btn-ghost" onclick="fecharModal('modalUsuario')">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL AJUSTAR PONTOS -->
+<div class="modal-overlay" id="modalPontos">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Ajustar Pontuação</h3>
+      <button onclick="fecharModal('modalPontos')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="ajusteUserId">
+      <p id="ajusteNomeAtleta" style="color:#c8a84b;font-weight:600;margin-bottom:16px;"></p>
+      <div class="form-grid">
+        <div class="form-group"><label>Pontos</label><input type="number" id="ajustePontos" min="0"></div>
+        <div class="form-group"><label>Vitórias</label><input type="number" id="ajusteVitorias" min="0"></div>
+        <div class="form-group"><label>Derrotas</label><input type="number" id="ajusteDerrotas" min="0"></div>
+        <div class="form-group"><label>Competições</label><input type="number" id="ajusteComps" min="0"></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn-sm btn-primary" onclick="salvarPontos()">Salvar</button>
+        <button class="btn-sm btn-ghost" onclick="fecharModal('modalPontos')">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>© WECL - WORLD EXTREME COMBAT LEAGUE — All Rights Reserved</footer>
+
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/header-menu.js" defer></script>
+<script>
+const API = "http://localhost:3000";
+let token = localStorage.getItem("token");
+let usuarioLogado = null;
+
+// ===== INIT =====
+/*async function init() {
+  if (!token) return (window.location.href = "./login.html");
+
+  try {
+    const res = await fetch(`${API}/dashboard`, { headers: { Authorization: `Bearer ${token}` } });
+    const data = await res.json();
+    if (!res.ok || data.user.tipo !== "admin") {
+      alert("Acesso restrito a administradores.");
+      return (window.location.href = "./login.html");
+    }
+    usuarioLogado = data.user;
+    document.getElementById("sidebarNome").textContent = data.user.nome;
+    carregarDados();
+  } catch {
+    window.location.href = "./login.html";
+  }
+}
+*/
+// ===== NAVEGAÇÃO SIDEBAR =====
+document.querySelectorAll(".sidebar nav a[data-tab]").forEach(link => {
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+    const tab = link.dataset.tab;
+    document.querySelectorAll(".sidebar nav a").forEach(a => a.classList.remove("active"));
+    link.classList.add("active");
+    document.querySelectorAll(".tab-content").forEach(t => t.classList.remove("active"));
+    document.getElementById(`tab-${tab}`).classList.add("active");
+  });
+});
+
+// ===== LOGOUT =====
+document.getElementById("btnLogout").addEventListener("click", (e) => {
+  e.preventDefault();
+  localStorage.removeItem("token");
+  window.location.href = "./login.html";
+});
+
+// ===== CARREGAR TODOS OS DADOS =====
+async function carregarDados() {
+  await Promise.all([
+    carregarUsuarios(),
+    carregarEventos(),
+    carregarRankingAdmin(),
+    carregarValidacoes(),
+    carregarAssociacoes(),
+    carregarStats()
+  ]);
+}
+
+// ===== STATS =====
+async function carregarStats() {
+  try {
+    const [usuarios, eventos, inscricoes, validacoes] = await Promise.all([
+      fetch(`${API}/admin/stats/usuarios`, { headers: { Authorization: `Bearer ${token}` } }).then(r => r.json()),
+      fetch(`${API}/admin/stats/eventos`, { headers: { Authorization: `Bearer ${token}` } }).then(r => r.json()),
+      fetch(`${API}/admin/stats/inscricoes`, { headers: { Authorization: `Bearer ${token}` } }).then(r => r.json()),
+      fetch(`${API}/admin/stats/validacoes`, { headers: { Authorization: `Bearer ${token}` } }).then(r => r.json()),
+    ]);
+    document.getElementById("statUsuarios").textContent = usuarios.total ?? "—";
+    document.getElementById("statEventos").textContent = eventos.total ?? "—";
+    document.getElementById("statInscricoes").textContent = inscricoes.total ?? "—";
+    document.getElementById("statValidacoes").textContent = validacoes.total ?? "—";
+  } catch { /* silencioso */ }
+}
+
+// ===== USUÁRIOS =====
+let todosUsuarios = [];
+async function carregarUsuarios() {
+  try {
+    const res = await fetch(`${API}/admin/usuarios`, { headers: { Authorization: `Bearer ${token}` } });
+    todosUsuarios = await res.json();
+    renderUsuarios(todosUsuarios);
+    popularSelectsAssociacao(todosUsuarios);
+  } catch {
+    document.getElementById("tabelaUsuarios").innerHTML = `<tr><td colspan="6" class="empty-state">Erro ao carregar usuários.</td></tr>`;
+  }
+}
+
+function renderUsuarios(lista) {
+  const tbody = document.getElementById("tabelaUsuarios");
+  if (!lista.length) { tbody.innerHTML = `<tr><td colspan="6" class="empty-state">Nenhum usuário encontrado.</td></tr>`; return; }
+  tbody.innerHTML = lista.map(u => `
+    <tr>
+      <td>${u.nome}${u.nickname ? ` <small style="color:#666">"${u.nickname}"</small>` : ""}</td>
+      <td>${u.email}</td>
+      <td><span class="badge badge-blue" style="text-transform:capitalize;">${u.tipo}</span></td>
+      <td>${u.pais || "—"}</td>
+      <td><span class="badge ${u.ativo ? "badge-green" : "badge-red"}">${u.ativo ? "Ativo" : "Inativo"}</span></td>
+      <td>
+        <button class="btn-sm btn-ghost" onclick="abrirEditarUsuario(${JSON.stringify(u).replace(/"/g, '&quot;')})">Editar</button>
+        <button class="btn-sm btn-danger" style="margin-left:4px;" onclick="toggleUsuario(${u.id}, ${u.ativo})">${u.ativo ? "Desativar" : "Ativar"}</button>
+      </td>
+    </tr>
+  `).join("");
+}
+
+document.getElementById("buscaUsuario").addEventListener("input", function() {
+  const q = this.value.toLowerCase();
+  renderUsuarios(todosUsuarios.filter(u => u.nome.toLowerCase().includes(q) || u.email.toLowerCase().includes(q)));
+});
+
+document.getElementById("filtroTipoUsuario").addEventListener("change", function() {
+  const tipo = this.value;
+  renderUsuarios(tipo ? todosUsuarios.filter(u => u.tipo === tipo) : todosUsuarios);
+});
+
+function abrirEditarUsuario(u) {
+  document.getElementById("editUserId").value = u.id;
+  document.getElementById("editNome").value = u.nome;
+  document.getElementById("editEmail").value = u.email;
+  document.getElementById("editTipo").value = u.tipo;
+  document.getElementById("editPais").value = u.pais || "";
+  document.getElementById("editAtivo").value = u.ativo;
+  abrirModal("modalUsuario");
+}
+
+async function salvarUsuario() {
+  const id = document.getElementById("editUserId").value;
+  const data = {
+    nome: document.getElementById("editNome").value,
+    email: document.getElementById("editEmail").value,
+    tipo: document.getElementById("editTipo").value,
+    pais: document.getElementById("editPais").value,
+    ativo: parseInt(document.getElementById("editAtivo").value)
+  };
+  try {
+    const res = await fetch(`${API}/admin/usuarios/${id}`, {
+      method: "PUT", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify(data)
+    });
+    const result = await res.json();
+    if (res.ok) { fecharModal("modalUsuario"); carregarUsuarios(); }
+    else alert(result.error || "Erro ao salvar.");
+  } catch { alert("Erro ao conectar ao servidor."); }
+}
+
+async function toggleUsuario(id, ativoAtual) {
+  if (!confirm(ativoAtual ? "Desativar este usuário?" : "Reativar este usuário?")) return;
+  try {
+    await fetch(`${API}/admin/usuarios/${id}`, {
+      method: "PUT", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ ativo: ativoAtual ? 0 : 1 })
+    });
+    carregarUsuarios();
+  } catch { alert("Erro ao conectar."); }
+}
+
+// ===== ASSOCIAÇÕES =====
+async function carregarAssociacoes() {
+  try {
+    const res = await fetch(`${API}/admin/associacoes`, { headers: { Authorization: `Bearer ${token}` } });
+    const lista = await res.json();
+    const tbody = document.getElementById("tabelaAssociacoes");
+    if (!lista.length) { tbody.innerHTML = `<tr><td colspan="5" class="empty-state">Nenhuma associação cadastrada.</td></tr>`; return; }
+    tbody.innerHTML = lista.map(a => `
+      <tr>
+        <td>${a.membro_nome}</td>
+        <td><span class="badge badge-blue" style="text-transform:capitalize;">${a.membro_tipo}</span></td>
+        <td>${a.empresa_nome}</td>
+        <td>${new Date(a.criado_em).toLocaleDateString("pt-BR")}</td>
+        <td><button class="btn-sm btn-danger" onclick="removerAssociacao(${a.id})">Remover</button></td>
+      </tr>
+    `).join("");
+  } catch {
+    document.getElementById("tabelaAssociacoes").innerHTML = `<tr><td colspan="5" class="empty-state">Erro ao carregar.</td></tr>`;
+  }
+}
+
+function popularSelectsAssociacao(usuarios) {
+  const empresas = usuarios.filter(u => u.tipo === "empresa" || u.tipo === "academia");
+  const membros = usuarios.filter(u => ["lutador","treinador","arbitro","seguranca"].includes(u.tipo));
+
+  document.getElementById("assocEmpresa").innerHTML = `<option value="">Selecione...</option>` +
+    empresas.map(e => `<option value="${e.id}">${e.nome} (${e.tipo})</option>`).join("");
+  document.getElementById("assocAtleta").innerHTML = `<option value="">Selecione...</option>` +
+    membros.map(m => `<option value="${m.id}">${m.nome} (${m.tipo})</option>`).join("");
+}
+
+async function criarAssociacao() {
+  const empresaId = document.getElementById("assocEmpresa").value;
+  const atletaId = document.getElementById("assocAtleta").value;
+  const msg = document.getElementById("assocMsg");
+  if (!empresaId || !atletaId) { msg.textContent = "Selecione a empresa e o membro."; msg.style.color = "red"; msg.style.display = "block"; return; }
+  try {
+    const res = await fetch(`${API}/admin/associacoes`, {
+      method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ empresa_id: empresaId, membro_id: atletaId })
+    });
+    const result = await res.json();
+    msg.textContent = res.ok ? "✅ Associação criada!" : (result.error || "Erro.");
+    msg.style.color = res.ok ? "green" : "red";
+    msg.style.display = "block";
+    if (res.ok) carregarAssociacoes();
+  } catch { msg.textContent = "Erro ao conectar."; msg.style.display = "block"; }
+}
+
+async function removerAssociacao(id) {
+  if (!confirm("Remover esta associação?")) return;
+  try {
+    await fetch(`${API}/admin/associacoes/${id}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });
+    carregarAssociacoes();
+  } catch { alert("Erro ao remover."); }
+}
+
+// ===== EVENTOS =====
+async function carregarEventos() {
+  try {
+    const res = await fetch(`${API}/competicoes`);
+    const eventos = await res.json();
+    const tbody = document.getElementById("tabelaEventos");
+    if (!eventos.length) { tbody.innerHTML = `<tr><td colspan="7" class="empty-state">Nenhum evento cadastrado.</td></tr>`; return; }
+    tbody.innerHTML = eventos.map(e => `
+      <tr>
+        <td>${e.nome}</td>
+        <td>${new Date(e.data_evento).toLocaleDateString("pt-BR")}</td>
+        <td>${e.local || "—"}</td>
+        <td>${e.max_participantes || "∞"}</td>
+        <td>$${parseFloat(e.preco||0).toFixed(2)}</td>
+        <td><span class="badge ${e.ativo ? "badge-green" : "badge-red"}">${e.ativo ? "Ativo" : "Encerrado"}</span></td>
+        <td>
+          <button class="btn-sm btn-danger" onclick="toggleEvento(${e.id}, ${e.ativo})">${e.ativo ? "Encerrar" : "Reativar"}</button>
+        </td>
+      </tr>
+    `).join("");
+  } catch {
+    document.getElementById("tabelaEventos").innerHTML = `<tr><td colspan="7" class="empty-state">Erro ao carregar.</td></tr>`;
+  }
+}
+
+async function criarEvento() {
+  const msg = document.getElementById("eventoMsg");
+  const data = {
+    nome: document.getElementById("eventoNome").value,
+    descricao: document.getElementById("eventoDesc").value,
+    data_evento: document.getElementById("eventoData").value,
+    local: document.getElementById("eventoLocal").value,
+    max_participantes: document.getElementById("eventoMax").value || null,
+    preco: document.getElementById("eventoPreco").value || 0
+  };
+  if (!data.nome || !data.data_evento) { msg.textContent = "Nome e data são obrigatórios."; msg.style.color = "red"; msg.style.display = "block"; return; }
+  try {
+    const res = await fetch(`${API}/admin/eventos`, {
+      method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify(data)
+    });
+    const result = await res.json();
+    msg.textContent = res.ok ? "✅ Evento criado com sucesso!" : (result.error || "Erro.");
+    msg.style.color = res.ok ? "green" : "red";
+    msg.style.display = "block";
+    if (res.ok) carregarEventos();
+  } catch { msg.textContent = "Erro ao conectar."; msg.style.display = "block"; }
+}
+
+async function toggleEvento(id, ativoAtual) {
+  if (!confirm(ativoAtual ? "Encerrar este evento?" : "Reativar este evento?")) return;
+  try {
+    await fetch(`${API}/admin/eventos/${id}`, {
+      method: "PUT", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ ativo: ativoAtual ? 0 : 1 })
+    });
+    carregarEventos();
+  } catch { alert("Erro ao conectar."); }
+}
+
+// ===== RANKING ADMIN =====
+async function carregarRankingAdmin() {
+  try {
+    const res = await fetch(`${API}/rankings`);
+    const atletas = await res.json();
+    const tbody = document.getElementById("tabelaRankingAdmin");
+    if (!atletas.length) { tbody.innerHTML = `<tr><td colspan="7" class="empty-state">Sem atletas no World Combat Rankings.</td></tr>`; return; }
+    const medalhas = ["🥇","🥈","🥉"];
+    tbody.innerHTML = atletas.map((a, i) => `
+      <tr>
+        <td>${i < 3 ? medalhas[i] : ""} ${i+1}</td>
+        <td>${a.nome}${a.nickname ? ` <small style="color:#666">"${a.nickname}"</small>` : ""}</td>
+        <td style="text-transform:capitalize;">${a.tipo}</td>
+        <td>${a.pais || "—"}</td>
+        <td class="points">${a.pontos}</td>
+        <td>${a.vitorias || 0}V / ${a.derrotas || 0}D</td>
+        <td><button class="btn-sm btn-ghost" onclick='abrirAjustePontos(${JSON.stringify(a)})'>Ajustar</button></td>
+      </tr>
+    `).join("");
+  } catch {
+    document.getElementById("tabelaRankingAdmin").innerHTML = `<tr><td colspan="7" class="empty-state">Erro ao carregar.</td></tr>`;
+  }
+}
+
+function abrirAjustePontos(atleta) {
+  document.getElementById("ajusteUserId").value = atleta.id || "";
+  document.getElementById("ajusteNomeAtleta").textContent = atleta.nome;
+  document.getElementById("ajustePontos").value = atleta.pontos || 0;
+  document.getElementById("ajusteVitorias").value = atleta.vitorias || 0;
+  document.getElementById("ajusteDerrotas").value = atleta.derrotas || 0;
+  document.getElementById("ajusteComps").value = atleta.competicoes_disputadas || 0;
+  abrirModal("modalPontos");
+}
+
+async function salvarPontos() {
+  const id = document.getElementById("ajusteUserId").value;
+  const data = {
+    pontos: parseInt(document.getElementById("ajustePontos").value),
+    vitorias: parseInt(document.getElementById("ajusteVitorias").value),
+    derrotas: parseInt(document.getElementById("ajusteDerrotas").value),
+    competicoes_disputadas: parseInt(document.getElementById("ajusteComps").value)
+  };
+  try {
+    const res = await fetch(`${API}/admin/ranking/${id}`, {
+      method: "PUT", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify(data)
+    });
+    if (res.ok) { fecharModal("modalPontos"); carregarRankingAdmin(); }
+    else { const r = await res.json(); alert(r.error || "Erro ao salvar."); }
+  } catch { alert("Erro ao conectar."); }
+}
+
+// ===== VALIDAÇÕES =====
+async function carregarValidacoes() {
+  try {
+    const res = await fetch(`${API}/admin/validacoes`, { headers: { Authorization: `Bearer ${token}` } });
+    const lista = await res.json();
+    const el = document.getElementById("listaValidacoes");
+    if (!lista.length) { el.innerHTML = `<div class="empty-state"><div class="icon">✅</div>Nenhuma submissão pendente.</div>`; return; }
+    el.innerHTML = lista.map(v => `
+      <div style="background:#0a0a0a;border:1px solid #1e1e1e;border-radius:8px;padding:16px;margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div>
+            <strong style="color:#fff;">${v.atleta_nome}</strong>
+            <span class="badge badge-yellow" style="margin-left:8px;">Pendente</span>
+          </div>
+          <small style="color:#555;">${new Date(v.enviado_em).toLocaleDateString("pt-BR")}</small>
+        </div>
+        <p style="color:#aaa;font-size:13px;margin:0 0 8px;">Luta: <strong>${v.adversario}</strong> — ${v.resultado} | Evento: ${v.evento}</p>
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          ${v.arquivo_url ? `<a href="${v.arquivo_url}" target="_blank" class="btn-sm btn-ghost" style="text-decoration:none;padding:5px 12px;">📎 Ver arquivo</a>` : ""}
+          <button class="btn-sm btn-success" onclick="validarLuta(${v.id}, 'aprovado')">✅ Aprovar</button>
+          <button class="btn-sm btn-danger" onclick="validarLuta(${v.id}, 'rejeitado')">❌ Rejeitar</button>
+        </div>
+      </div>
+    `).join("");
+  } catch {
+    document.getElementById("listaValidacoes").innerHTML = `<div class="empty-state">Erro ao carregar validações.</div>`;
+  }
+}
+
+async function validarLuta(id, status) {
+  try {
+    await fetch(`${API}/admin/validacoes/${id}`, {
+      method: "PUT", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ status })
+    });
+    carregarValidacoes();
+    carregarRankingAdmin();
+  } catch { alert("Erro ao processar."); }
+}
+
+// ===== MODAL =====
+function abrirModal(id) { document.getElementById(id).classList.add("open"); }
+function fecharModal(id) { document.getElementById(id).classList.remove("open"); }
+document.querySelectorAll(".modal-overlay").forEach(m => {
+  m.addEventListener("click", e => { if (e.target === m) m.classList.remove("open"); });
+});
+
+init();
+</script>
+</body>
+</html>

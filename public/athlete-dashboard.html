@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WECL - Meu Painel</title>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;600;700&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="./assets/images/favicon-pro.ico">
+</head>
+<body class="dashboard dashboard-atleta">
+
+<header>
+  <a href="." class="logo"><img src="./assets/images/wecl-emblem.png" alt="WECL Logo"></a>
+  <nav>
+    <a href=".">Site</a>
+    <a href="./competitions.html">Competições</a>
+    <a href="./rankings.html">World Combat Rankings</a>
+    <a href="#" id="btnLogout">Sair</a>
+  </nav>
+</header>
+
+<div class="dash-layout">
+  <aside class="sidebar">
+    <div class="user-info">
+      <div class="avatar profile-avatar" id="sidebarAvatar">
+        <span id="sidebarAvatarFallback">🥊</span>
+        <img id="sidebarAvatarImg" alt="Foto do perfil">
+      </div>
+      <h3 id="sidebarNome">Atleta</h3>
+      <span id="sidebarTipo">—</span>
+    </div>
+    <nav>
+      <div class="section-label">Meu Perfil</div>
+      <a href="#" class="active" data-tab="overview"><span class="icon">🏠</span> Início</a>
+      <a href="#" data-tab="dados"><span class="icon">📝</span> Meus Dados</a>
+
+      <div class="section-label">Competições</div>
+      <a href="#" data-tab="lutas"><span class="icon">🥊</span> Registrar Luta</a>
+      <a href="#" data-tab="historico"><span class="icon">📋</span> Histórico de Lutas</a>
+      <a href="#" data-tab="inscricoes"><span class="icon">🏆</span> Minhas Inscrições</a>
+
+      <div class="section-label">World Combat Rankings</div>
+      <a href="#" data-tab="ranking"><span class="icon">📈</span> Minha Posição</a>
+    </nav>
+  </aside>
+
+  <main class="dash-content">
+
+    <!-- OVERVIEW -->
+    <div class="tab-content active" id="tab-overview">
+      <h1 id="bemVindo">BEM-VINDO!</h1>
+      <p class="breadcrumb">Seu painel de atleta WECL</p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Pontos no World Combat Rankings</div>
+          <div class="stat-value" id="statPontos">—</div>
+          <div class="stat-sub">total acumulado</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Vitórias</div>
+          <div class="stat-value" id="statVitorias">—</div>
+          <div class="stat-sub">registradas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Derrotas</div>
+          <div class="stat-value" id="statDerrotas">—</div>
+          <div class="stat-sub">registradas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Competições</div>
+          <div class="stat-value" id="statComps">—</div>
+          <div class="stat-sub">disputadas</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><h2>📌 Próximas Competições</h2></div>
+        <div class="panel-body">
+          <div id="proximasCompeticoes" class="empty-state">Carregando...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DADOS CADASTRAIS -->
+    <div class="tab-content" id="tab-dados">
+      <h1>MEUS DADOS</h1>
+      <p class="breadcrumb">Atualize suas informações cadastrais</p>
+
+      <div class="panel">
+        <div class="panel-header"><h2>Informações Pessoais</h2></div>
+        <div class="panel-body">
+          <div class="profile-upload-card">
+            <div class="profile-upload-preview" id="fotoPerfilPreviewWrap">
+              <span class="profile-upload-placeholder">🥊</span>
+              <img id="fotoPerfilPreview" alt="Prévia da foto de perfil">
+            </div>
+            <div>
+              <h3 style="color:#c8a84b;margin:0 0 8px;font-size:18px;">Foto do perfil</h3>
+              <p class="profile-upload-note">Adicione uma foto pessoal para aparecer no seu dashboard e no menu rápido do site depois do login.</p>
+              <div class="profile-upload-actions">
+                <label class="btn-sm btn-ghost" for="fotoPerfilInput" style="cursor:pointer;">Selecionar foto</label>
+                <button class="btn-sm btn-primary" type="button" onclick="uploadFotoPerfil()">Salvar foto</button>
+              </div>
+              <input type="file" id="fotoPerfilInput" accept="image/png,image/jpeg,image/webp" onchange="previewFotoPerfil(this)" style="display:none;">
+              <p id="fotoPerfilNome" style="margin-top:10px;font-size:13px;color:#777;display:none;"></p>
+              <p id="fotoPerfilMsg" style="margin-top:8px;font-size:13px;display:none;"></p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group"><label>Nome Completo</label><input type="text" id="dNome"></div>
+            <div class="form-group"><label>Nickname / Nome de Luta</label><input type="text" id="dNickname"></div>
+            <div class="form-group"><label>Email</label><input type="email" id="dEmail"></div>
+            <div class="form-group"><label>Telefone</label><input type="tel" id="dTelefone" placeholder="+971..."></div>
+            <div class="form-group"><label>País</label><input type="text" id="dPais"></div>
+            <div class="form-group"><label>Cidade</label><input type="text" id="dCidade"></div>
+            <div class="form-group"><label>Instagram</label><input type="text" id="dInstagram" placeholder="@seuusuario"></div>
+            <div class="form-group"><label>Nível de Experiência</label>
+              <select id="dNivel">
+                <option value="iniciante">Iniciante</option>
+                <option value="intermediario">Intermediário</option>
+                <option value="avancado">Avançado</option>
+                <option value="profissional">Profissional</option>
+              </select>
+            </div>
+            <div class="form-group full"><label>Objetivo</label><textarea id="dObjetivo" rows="3"></textarea></div>
+          </div>
+          <div id="dadosGrupoLutador">
+            <h3 style="color:#c8a84b;margin:20px 0 12px;font-size:15px;">⚔️ Dados Competitivos</h3>
+            <div class="form-grid">
+              <div class="form-group"><label>Categoria de Peso</label><input type="text" id="dPeso"></div>
+              <div class="form-group"><label>Altura (cm)</label><input type="number" id="dAltura"></div>
+              <div class="form-group"><label>Cartel (V-D-E)</label><input type="text" id="dCartel" placeholder="10-2-1"></div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-sm btn-primary" onclick="salvarDados()">Salvar Alterações</button>
+          </div>
+          <p id="dadosMsg" style="margin-top:10px;font-size:13px;display:none;"></p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><h2>🔒 Alterar Senha</h2></div>
+        <div class="panel-body">
+          <div class="form-grid">
+            <div class="form-group"><label>Senha Atual</label><input type="password" id="senhaAtual"></div>
+            <div class="form-group"><label>Nova Senha</label><input type="password" id="novaSenha" minlength="6"></div>
+            <div class="form-group"><label>Confirmar Nova Senha</label><input type="password" id="confirmarNovaSenha"></div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-sm btn-primary" onclick="alterarSenha()">Alterar Senha</button>
+          </div>
+          <p id="senhaMsg" style="margin-top:10px;font-size:13px;display:none;"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- REGISTRAR LUTA -->
+    <div class="tab-content" id="tab-lutas">
+      <h1>REGISTRAR LUTA</h1>
+      <p class="breadcrumb">Submeta os dados da sua luta para validação</p>
+
+      <div class="panel">
+        <div class="panel-header"><h2>Nova Submissão</h2></div>
+        <div class="panel-body">
+          <div class="form-grid">
+            <div class="form-group"><label>Nome do Adversário</label><input type="text" id="lutaAdversario" required></div>
+            <div class="form-group"><label>Resultado</label>
+              <select id="lutaResultado">
+                <option value="vitoria">Vitória</option>
+                <option value="derrota">Derrota</option>
+                <option value="empate">Empate</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Evento / Competição</label><input type="text" id="lutaEvento" placeholder="Nome do evento"></div>
+            <div class="form-group"><label>Data da Luta</label><input type="date" id="lutaData"></div>
+            <div class="form-group"><label>Local</label><input type="text" id="lutaLocal" placeholder="Cidade - País"></div>
+            <div class="form-group"><label>Modalidade</label>
+              <select id="lutaModalidade">
+                <option value="kickboxing">Kickboxing</option>
+                <option value="muay_thai">Muay Thai</option>
+                <option value="mma">MMA</option>
+                <option value="boxe">Boxe</option>
+                <option value="jiujitsu">Jiu-Jitsu</option>
+              </select>
+            </div>
+            <div class="form-group full"><label>Observações</label><textarea id="lutaObs" rows="3" placeholder="Detalhes relevantes sobre a luta..."></textarea></div>
+          </div>
+
+          <h3 style="color:#c8a84b;margin:20px 0 12px;font-size:15px;">📎 Documentação para Validação</h3>
+          <p style="font-size:13px;color:#666;margin-bottom:16px;">Envie fotos, vídeos ou súmulas para validação da luta. Formatos aceitos: JPG, PNG, PDF, MP4 (máx. 50MB).</p>
+
+          <div class="upload-area" onclick="document.getElementById('arquivoLuta').click()">
+            <div class="icon">📁</div>
+            <p style="margin:0;font-size:14px;">Clique para selecionar arquivo</p>
+            <p style="margin:4px 0 0;font-size:12px;">ou arraste aqui</p>
+            <input type="file" id="arquivoLuta" accept=".jpg,.jpeg,.png,.pdf,.mp4" onchange="mostrarArquivo(this)">
+          </div>
+          <p id="nomeArquivo" style="font-size:13px;color:#c8a84b;margin-top:8px;display:none;"></p>
+
+          <div class="form-actions">
+            <button class="btn-sm btn-primary" onclick="submeterLuta()">Enviar para Validação</button>
+          </div>
+          <p id="lutaMsg" style="margin-top:10px;font-size:13px;display:none;"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- HISTÓRICO DE LUTAS -->
+    <div class="tab-content" id="tab-historico">
+      <h1>HISTÓRICO DE LUTAS</h1>
+      <p class="breadcrumb">Todas as suas lutas registradas</p>
+
+      <div class="panel">
+        <div class="panel-header"><h2>Lutas Registradas</h2></div>
+        <div class="panel-body">
+          <table>
+            <thead>
+              <tr><th>Data</th><th>Adversário</th><th>Evento</th><th>Modalidade</th><th>Resultado</th><th>Status</th></tr>
+            </thead>
+            <tbody id="tabelaHistorico">
+              <tr><td colspan="6" class="empty-state">Carregando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- INSCRIÇÕES -->
+    <div class="tab-content" id="tab-inscricoes">
+      <h1>MINHAS INSCRIÇÕES</h1>
+      <p class="breadcrumb">Competições nas quais você está inscrito</p>
+
+      <div class="panel">
+        <div class="panel-header"><h2>Inscrições Ativas</h2></div>
+        <div class="panel-body">
+          <table>
+            <thead>
+              <tr><th>Competição</th><th>Data</th><th>Local</th><th>Preço</th><th>Status</th></tr>
+            </thead>
+            <tbody id="tabelaInscricoes">
+              <tr><td colspan="5" class="empty-state">Carregando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- RANKING -->
+    <div class="tab-content" id="tab-ranking">
+      <h1>MINHA POSIÇÃO</h1>
+      <p class="breadcrumb">Sua colocação no World Combat Rankings da WECL</p>
+
+      <div class="panel">
+        <div class="panel-header"><h2>World Combat Rankings Geral</h2></div>
+        <div class="panel-body" style="text-align:center;">
+          <div class="rank-badge" id="minhaPosicao">—</div>
+          <p style="color:#666;font-size:14px;">Posição no World Combat Rankings geral</p>
+          <div class="stats-grid" style="margin-top:24px;text-align:left;">
+            <div class="stat-card"><div class="stat-label">Pontos</div><div class="stat-value" id="rPontos">—</div></div>
+            <div class="stat-card"><div class="stat-label">Vitórias</div><div class="stat-value" id="rVitorias">—</div></div>
+            <div class="stat-card"><div class="stat-label">Derrotas</div><div class="stat-value" id="rDerrotas">—</div></div>
+            <div class="stat-card"><div class="stat-label">Competições</div><div class="stat-value" id="rComps">—</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><h2>Top 10 World Combat Rankings Geral</h2></div>
+        <div class="panel-body">
+          <table>
+            <thead><tr><th>#</th><th>Atleta</th><th>País</th><th>Pontos</th></tr></thead>
+            <tbody id="tabelaTop10">
+              <tr><td colspan="4" class="empty-state">Carregando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer>© WECL - WORLD EXTREME COMBAT LEAGUE — All Rights Reserved</footer>
+
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/header-menu.js" defer></script>
+<script>
+const API = "http://localhost:3000";
+let token = localStorage.getItem("token");
+let user = null;
+let fotoPerfilSelecionada = null;
+
+async function init() {
+  if (!token) return (window.location.href = "./login.html");
+  try {
+    const res = await fetch(`${API}/dashboard`, { headers: { Authorization: `Bearer ${token}` } });
+    const data = await res.json();
+    if (!res.ok) return (window.location.href = "./login.html");
+
+    const tiposPermitidos = ["lutador","treinador","arbitro"];
+    if (!tiposPermitidos.includes(data.user.tipo)) {
+      alert("Esta página é para atletas, treinadores e árbitros.");
+      return redirecionarDashboard(data.user.tipo);
+    }
+
+    user = data.user;
+    localStorage.setItem("userNome", user.nome || "");
+    localStorage.setItem("userTipo", user.tipo || "");
+    localStorage.setItem("userFoto", user.foto_perfil || "");
+    document.getElementById("sidebarNome").textContent = user.nome;
+    document.getElementById("sidebarTipo").textContent = user.tipo;
+    document.getElementById("bemVindo").textContent = `OLÁ, ${user.nome.split(" ")[0].toUpperCase()}!`;
+    atualizarFotoPerfilUI(user.foto_perfil);
+
+    // Estatísticas
+    document.getElementById("statPontos").textContent = user.pontos || 0;
+    document.getElementById("statVitorias").textContent = user.vitorias || 0;
+    document.getElementById("statDerrotas").textContent = user.derrotas || 0;
+    document.getElementById("statComps").textContent = user.competicoes_disputadas || 0;
+
+    // Preenche dados
+    preencherDados();
+
+    // Carrega dados adicionais
+    carregarProximasCompeticoes();
+    carregarHistorico();
+    carregarInscricoes();
+    carregarRanking();
+
+    // Esconde grupo lutador se não for lutador
+    if (user.tipo !== "lutador") {
+      document.getElementById("dadosGrupoLutador").style.display = "none";
+    }
+  } catch {
+    window.location.href = "./login.html";
+  }
+}
+
+function redirecionarDashboard(tipo) {
+  if (tipo === "admin") window.location.href = "./admin-dashboard.html";
+  else if (tipo === "seguranca") window.location.href = "./security-dashboard.html";
+  else if (["empresa","academia"].includes(tipo)) window.location.href = "./company-dashboard.html";
+}
+
+// Navegação
+document.querySelectorAll(".sidebar nav a[data-tab]").forEach(link => {
+  link.addEventListener("click", e => {
+    e.preventDefault();
+    document.querySelectorAll(".sidebar nav a").forEach(a => a.classList.remove("active"));
+    link.classList.add("active");
+    document.querySelectorAll(".tab-content").forEach(t => t.classList.remove("active"));
+    document.getElementById(`tab-${link.dataset.tab}`).classList.add("active");
+  });
+});
+
+document.getElementById("btnLogout").addEventListener("click", e => {
+  e.preventDefault();
+  localStorage.removeItem("token");
+  localStorage.removeItem("userNome");
+  localStorage.removeItem("userTipo");
+  localStorage.removeItem("userFoto");
+  window.location.href = "./login.html";
+});
+
+function atualizarFotoPerfilUI(url) {
+  const sidebarAvatar = document.getElementById("sidebarAvatar");
+  const sidebarImg = document.getElementById("sidebarAvatarImg");
+  const previewWrap = document.getElementById("fotoPerfilPreviewWrap");
+  const previewImg = document.getElementById("fotoPerfilPreview");
+
+  if (url) {
+    sidebarAvatar.classList.add("has-image");
+    previewWrap.classList.add("has-image");
+    sidebarImg.src = url;
+    previewImg.src = url;
+  } else {
+    sidebarAvatar.classList.remove("has-image");
+    previewWrap.classList.remove("has-image");
+    sidebarImg.removeAttribute("src");
+    previewImg.removeAttribute("src");
+  }
+}
+
+function previewFotoPerfil(input) {
+  const msg = document.getElementById("fotoPerfilMsg");
+  const nome = document.getElementById("fotoPerfilNome");
+  const arquivo = input.files?.[0];
+  fotoPerfilSelecionada = arquivo || null;
+  msg.style.display = "none";
+
+  if (!arquivo) {
+    nome.style.display = "none";
+    atualizarFotoPerfilUI(user?.foto_perfil || "");
+    return;
+  }
+
+  nome.textContent = `Arquivo selecionado: ${arquivo.name}`;
+  nome.style.display = "block";
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    const previewWrap = document.getElementById("fotoPerfilPreviewWrap");
+    const previewImg = document.getElementById("fotoPerfilPreview");
+    previewWrap.classList.add("has-image");
+    previewImg.src = reader.result;
+  };
+  reader.readAsDataURL(arquivo);
+}
+
+async function uploadFotoPerfil() {
+  const msg = document.getElementById("fotoPerfilMsg");
+  if (!fotoPerfilSelecionada) {
+    msg.textContent = "Selecione uma foto antes de salvar.";
+    msg.style.color = "red";
+    msg.style.display = "block";
+    return;
+  }
+
+  try {
+    const imageData = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error("Falha ao ler a imagem."));
+      reader.readAsDataURL(fotoPerfilSelecionada);
+    });
+
+    const res = await fetch(`${API}/perfil/foto`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`
+      },
+      body: JSON.stringify({
+        imageData,
+        fileName: fotoPerfilSelecionada.name
+      })
+    });
+
+    const result = await res.json();
+    msg.textContent = res.ok ? "✅ Foto atualizada com sucesso!" : (result.error || "Erro ao salvar a foto.");
+    msg.style.color = res.ok ? "green" : "red";
+    msg.style.display = "block";
+
+    if (res.ok) {
+      user.foto_perfil = result.foto_url;
+      localStorage.setItem("userFoto", result.foto_url || "");
+      atualizarFotoPerfilUI(result.foto_url);
+      document.getElementById("fotoPerfilInput").value = "";
+      fotoPerfilSelecionada = null;
+      document.getElementById("fotoPerfilNome").style.display = "none";
+    }
+  } catch {
+    msg.textContent = "Erro ao conectar.";
+    msg.style.color = "red";
+    msg.style.display = "block";
+  }
+}
+
+function preencherDados() {
+  document.getElementById("dNome").value = user.nome || "";
+  document.getElementById("dNickname").value = user.nickname || "";
+  document.getElementById("dEmail").value = user.email || "";
+  document.getElementById("dTelefone").value = user.telefone || "";
+  document.getElementById("dPais").value = user.pais || "";
+  document.getElementById("dCidade").value = user.cidade || "";
+  document.getElementById("dInstagram").value = user.instagram || "";
+  document.getElementById("dObjetivo").value = user.objetivo || "";
+  if (user.nivel) document.getElementById("dNivel").value = user.nivel;
+}
+
+async function salvarDados() {
+  const msg = document.getElementById("dadosMsg");
+  const data = {
+    nome: document.getElementById("dNome").value,
+    nickname: document.getElementById("dNickname").value,
+    telefone: document.getElementById("dTelefone").value,
+    pais: document.getElementById("dPais").value,
+    cidade: document.getElementById("dCidade").value,
+    instagram: document.getElementById("dInstagram").value,
+    objetivo: document.getElementById("dObjetivo").value,
+    nivel: document.getElementById("dNivel").value
+  };
+  try {
+    const res = await fetch(`${API}/perfil`, {
+      method: "PUT", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify(data)
+    });
+    const result = await res.json();
+    msg.textContent = res.ok ? "✅ Dados salvos com sucesso!" : (result.error || "Erro ao salvar.");
+    msg.style.color = res.ok ? "green" : "red";
+    msg.style.display = "block";
+    if (res.ok) {
+      user.nome = data.nome;
+      document.getElementById("sidebarNome").textContent = data.nome;
+      document.getElementById("bemVindo").textContent = `OLÁ, ${data.nome.split(" ")[0].toUpperCase()}!`;
+      localStorage.setItem("userNome", data.nome || "");
+    }
+  } catch { msg.textContent = "Erro ao conectar."; msg.style.display = "block"; }
+}
+
+async function alterarSenha() {
+  const msg = document.getElementById("senhaMsg");
+  const senhaAtual = document.getElementById("senhaAtual").value;
+  const novaSenha = document.getElementById("novaSenha").value;
+  const confirmar = document.getElementById("confirmarNovaSenha").value;
+
+  if (novaSenha !== confirmar) { msg.textContent = "As senhas não coincidem."; msg.style.color = "red"; msg.style.display = "block"; return; }
+  if (novaSenha.length < 6) { msg.textContent = "A nova senha deve ter pelo menos 6 caracteres."; msg.style.color = "red"; msg.style.display = "block"; return; }
+
+  try {
+    const res = await fetch(`${API}/perfil/senha`, {
+      method: "PUT", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ senhaAtual, novaSenha })
+    });
+    const result = await res.json();
+    msg.textContent = res.ok ? "✅ Senha alterada com sucesso!" : (result.error || "Erro.");
+    msg.style.color = res.ok ? "green" : "red";
+    msg.style.display = "block";
+  } catch { msg.textContent = "Erro ao conectar."; msg.style.display = "block"; }
+}
+
+function mostrarArquivo(input) {
+  if (input.files[0]) {
+    const el = document.getElementById("nomeArquivo");
+    el.textContent = `📎 ${input.files[0].name}`;
+    el.style.display = "block";
+  }
+}
+
+async function submeterLuta() {
+  const msg = document.getElementById("lutaMsg");
+  const adversario = document.getElementById("lutaAdversario").value.trim();
+  const resultado = document.getElementById("lutaResultado").value;
+  const evento = document.getElementById("lutaEvento").value.trim();
+  const data = document.getElementById("lutaData").value;
+  const local = document.getElementById("lutaLocal").value;
+  const modalidade = document.getElementById("lutaModalidade").value;
+  const obs = document.getElementById("lutaObs").value;
+  const arquivo = document.getElementById("arquivoLuta").files[0];
+
+  if (!adversario || !resultado || !data) {
+    msg.textContent = "Adversário, resultado e data são obrigatórios.";
+    msg.style.color = "red"; msg.style.display = "block"; return;
+  }
+
+  const formData = new FormData();
+  formData.append("adversario", adversario);
+  formData.append("resultado", resultado);
+  formData.append("evento", evento);
+  formData.append("data_luta", data);
+  formData.append("local", local);
+  formData.append("modalidade", modalidade);
+  formData.append("observacoes", obs);
+  if (arquivo) formData.append("arquivo", arquivo);
+
+  try {
+    const res = await fetch(`${API}/lutas`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}` },
+      body: formData
+    });
+    const result = await res.json();
+    msg.textContent = res.ok ? "✅ Luta enviada para validação! Aguarde a aprovação do administrador." : (result.error || "Erro ao enviar.");
+    msg.style.color = res.ok ? "green" : "red";
+    msg.style.display = "block";
+    if (res.ok) carregarHistorico();
+  } catch { msg.textContent = "Erro ao conectar."; msg.style.display = "block"; }
+}
+
+async function carregarProximasCompeticoes() {
+  const el = document.getElementById("proximasCompeticoes");
+  try {
+    const res = await fetch(`${API}/competicoes`);
+    const comps = await res.json();
+    if (!comps.length) { el.innerHTML = `<p style="color:#555;">Nenhuma competição disponível.</p>`; return; }
+    el.innerHTML = `<table>
+      <thead><tr><th>Competição</th><th>Data</th><th>Local</th><th>Preço</th><th></th></tr></thead>
+      <tbody>${comps.slice(0,5).map(c => `
+        <tr>
+          <td>${c.nome}</td>
+          <td>${new Date(c.data_evento).toLocaleDateString("pt-BR")}</td>
+          <td>${c.local || "—"}</td>
+          <td>$${parseFloat(c.preco||0).toFixed(2)}</td>
+          <td><button class="btn-sm btn-primary" onclick="inscrever(${c.id}, this)">Inscrever-se</button></td>
+        </tr>
+      `).join("")}</tbody>
+    </table>`;
+  } catch { el.innerHTML = `<p style="color:#555;">Erro ao carregar competições.</p>`; }
+}
+
+async function inscrever(id, btn) {
+  btn.disabled = true; btn.textContent = "...";
+  try {
+    const res = await fetch(`${API}/competicoes/${id}/inscrever`, { method: "POST", headers: { Authorization: `Bearer ${token}` } });
+    const r = await res.json();
+    if (res.ok) { btn.textContent = "✅ Inscrito!"; btn.style.background = "green"; }
+    else { alert(r.error || "Erro."); btn.disabled = false; btn.textContent = "Inscrever-se"; }
+  } catch { alert("Erro ao conectar."); btn.disabled = false; btn.textContent = "Inscrever-se"; }
+}
+
+async function carregarHistorico() {
+  try {
+    const res = await fetch(`${API}/lutas`, { headers: { Authorization: `Bearer ${token}` } });
+    const lutas = await res.json();
+    const tbody = document.getElementById("tabelaHistorico");
+    if (!lutas.length) { tbody.innerHTML = `<tr><td colspan="6" class="empty-state">Nenhuma luta registrada ainda.</td></tr>`; return; }
+    const badges = { vitoria: "badge-green", derrota: "badge-red", empate: "badge-yellow", aprovado: "badge-green", rejeitado: "badge-red", pendente: "badge-yellow" };
+    tbody.innerHTML = lutas.map(l => `
+      <tr>
+        <td>${l.data_luta ? new Date(l.data_luta).toLocaleDateString("pt-BR") : "—"}</td>
+        <td>${l.adversario}</td>
+        <td>${l.evento || "—"}</td>
+        <td style="text-transform:capitalize;">${l.modalidade || "—"}</td>
+        <td><span class="badge ${badges[l.resultado] || "badge-gray"}" style="text-transform:capitalize;">${l.resultado}</span></td>
+        <td><span class="badge ${badges[l.status] || "badge-yellow"}" style="text-transform:capitalize;">${l.status || "pendente"}</span></td>
+      </tr>
+    `).join("");
+  } catch { document.getElementById("tabelaHistorico").innerHTML = `<tr><td colspan="6" class="empty-state">Erro ao carregar.</td></tr>`; }
+}
+
+async function carregarInscricoes() {
+  try {
+    const res = await fetch(`${API}/minhas-inscricoes`, { headers: { Authorization: `Bearer ${token}` } });
+    const lista = await res.json();
+    const tbody = document.getElementById("tabelaInscricoes");
+    if (!lista.length) { tbody.innerHTML = `<tr><td colspan="5" class="empty-state">Nenhuma inscrição encontrada.</td></tr>`; return; }
+    tbody.innerHTML = lista.map(i => `
+      <tr>
+        <td>${i.nome}</td>
+        <td>${new Date(i.data_evento).toLocaleDateString("pt-BR")}</td>
+        <td>${i.local || "—"}</td>
+        <td>$${parseFloat(i.preco||0).toFixed(2)}</td>
+        <td><span class="badge badge-green" style="text-transform:capitalize;">${i.status}</span></td>
+      </tr>
+    `).join("");
+  } catch { document.getElementById("tabelaInscricoes").innerHTML = `<tr><td colspan="5" class="empty-state">Erro ao carregar.</td></tr>`; }
+}
+
+async function carregarRanking() {
+  try {
+    const res = await fetch(`${API}/rankings`);
+    const lista = await res.json();
+    const meuIdx = lista.findIndex(a => a.nome === user.nome);
+    document.getElementById("minhaPosicao").textContent = meuIdx >= 0 ? `#${meuIdx + 1}` : "—";
+    document.getElementById("rPontos").textContent = user.pontos || 0;
+    document.getElementById("rVitorias").textContent = user.vitorias || 0;
+    document.getElementById("rDerrotas").textContent = user.derrotas || 0;
+    document.getElementById("rComps").textContent = user.competicoes_disputadas || 0;
+
+    const medalhas = ["🥇","🥈","🥉"];
+    const tbody = document.getElementById("tabelaTop10");
+    tbody.innerHTML = lista.slice(0,10).map((a,i) => `
+      <tr style="${a.nome === user.nome ? "background:#1a1500;" : ""}">
+        <td>${i < 3 ? medalhas[i] : ""} ${i+1}</td>
+        <td>${a.nome}${a.nome === user.nome ? " <span style='color:#c8a84b;font-size:11px;'>(você)</span>" : ""}</td>
+        <td>${a.pais || "—"}</td>
+        <td class="points">${a.pontos}</td>
+      </tr>
+    `).join("");
+  } catch { document.getElementById("tabelaTop10").innerHTML = `<tr><td colspan="4" class="empty-state">Erro ao carregar.</td></tr>`; }
+}
+
+init();
+</script>
+</body>
+</html>
