@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WECL - Painel da Empresa / Academia</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsivo.css">
+  <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;600;700&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="./src/images/wecl_pro_favicon.ico">
+</head>
+<body class="dashboard dashboard-empresa">
+
+<header>
+  <a href="." class="logo"><img src="./src/images/Emblema dourado estilizado com letras entrelaçadas.png" alt="WECL Logo"></a>
+  <nav>
+    <a href=".">Site</a>
+    <a href="#" id="btnLogout">Sair</a>
+  </nav>
+</header>
+
+<div class="dash-layout">
+  <aside class="sidebar">
+    <div class="user-info">
+      <div class="avatar">🏫</div>
+      <h3 id="sidebarNome">Empresa</h3>
+      <span id="sidebarTipo">Academia</span>
+    </div>
+    <nav>
+      <div class="section-label">Painel</div>
+      <a href="#" class="active" data-tab="overview"><span class="icon">🏠</span> Início</a>
+      <a href="#" data-tab="dados"><span class="icon">📝</span> Dados da Empresa</a>
+
+      <div class="section-label">Alunos</div>
+      <a href="#" data-tab="alunos"><span class="icon">👥</span> Gerenciar Alunos</a>
+      <a href="#" data-tab="convidar"><span class="icon">✉️</span> Convidar Aluno</a>
+
+      <div class="section-label">Relatórios</div>
+      <a href="#" data-tab="relatorios"><span class="icon">📊</span> Desempenho</a>
+    </nav>
+  </aside>
+
+  <main class="dash-content">
+
+    <!-- OVERVIEW -->
+    <div class="tab-content active" id="tab-overview">
+      <h1 id="bemVindo">BEM-VINDO!</h1>
+      <p class="breadcrumb">Painel da sua empresa/academia na WECL</p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total de Alunos</div>
+          <div class="stat-value" id="statAlunos">—</div>
+          <div class="stat-sub">associados</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Lutadores</div>
+          <div class="stat-value" id="statLutadores">—</div>
+          <div class="stat-sub">na equipe</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Treinadores</div>
+          <div class="stat-value" id="statTreinadores">—</div>
+          <div class="stat-sub">na equipe</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Competições</div>
+          <div class="stat-value" id="statComps">—</div>
+          <div class="stat-sub">dos alunos</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><h2>👥 Alunos Recentes</h2></div>
+        <div class="panel-body" id="alunosRecentes">
+          <p style="color:#555;">Carregando...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- DADOS DA EMPRESA -->
+    <div class="tab-content" id="tab-dados">
+      <h1>DADOS DA EMPRESA</h1>
+      <p class="breadcrumb">Atualize as informações da sua empresa ou academia</p>
+
+      <div class="panel">
+        <div class="panel-header"><h2>Informações Gerais</h2></div>
+        <div class="panel-body">
+          <div class="form-grid">
+            <div class="form-group"><label>Nome da Empresa / Academia</label><input type="text" id="dNome"></div>
+            <div class="form-group"><label>Tipo</label>
+              <select id="dTipo">
+                <option value="academia">Academia</option>
+                <option value="empresa">Empresa</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Email</label><input type="email" id="dEmail"></div>
+            <div class="form-group"><label>Telefone</label><input type="tel" id="dTelefone" placeholder="+971..."></div>
+            <div class="form-group"><label>País</label><input type="text" id="dPais"></div>
+            <div class="form-group"><label>Cidade</label><input type="text" id="dCidade"></div>
+            <div class="form-group"><label>Website</label><input type="url" id="dWebsite" placeholder="https://..."></div>
+            <div class="form-group"><label>Instagram</label><input type="text" id="dInstagram" placeholder="@academia"></div>
+            <div class="form-group"><label>Nº de Atletas</label><input type="number" id="dNumAtletas" min="0"></div>
+            <div class="form-group full"><label>Descrição / Apresentação</label><textarea id="dDescricao" rows="4" placeholder="Apresente sua empresa ou academia..."></textarea></div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-sm btn-primary" onclick="salvarDados()">Salvar Alterações</button>
+          </div>
+          <p id="dadosMsg" style="margin-top:10px;font-size:13px;display:none;"></p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><h2>🔒 Alterar Senha</h2></div>
+        <div class="panel-body">
+          <div class="form-grid">
+            <div class="form-group"><label>Senha Atual</label><input type="password" id="senhaAtual"></div>
+            <div class="form-group"><label>Nova Senha</label><input type="password" id="novaSenha" minlength="6"></div>
+            <div class="form-group"><label>Confirmar Nova Senha</label><input type="password" id="confirmarNovaSenha"></div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-sm btn-primary" onclick="alterarSenha()">Alterar Senha</button>
+          </div>
+          <p id="senhaMsg" style="margin-top:10px;font-size:13px;display:none;"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALUNOS -->
+    <div class="tab-content" id="tab-alunos">
+      <h1>GERENCIAR ALUNOS</h1>
+      <p class="breadcrumb">Visualize e gerencie os membros da sua equipe</p>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Equipe Atual</h2>
+          <select id="filtroTipoAluno" style="background:#1a1a1a;border:1px solid #2a2a2a;color:#eee;padding:6px 10px;border-radius:4px;font-size:13px;">
+            <option value="">Todos</option>
+            <option value="lutador">Lutadores</option>
+            <option value="treinador">Treinadores</option>
+            <option value="arbitro">Árbitros</option>
+            <option value="seguranca">Segurança</option>
+          </select>
+        </div>
+        <div class="panel-body">
+          <div class="search-bar">
+            <input type="text" id="buscaAluno" placeholder="Buscar por nome...">
+          </div>
+          <table>
+            <thead>
+              <tr><th>Nome</th><th>Tipo</th><th>País</th><th>Pontos</th><th>Competições</th><th>Ação</th></tr>
+            </thead>
+            <tbody id="tabelaAlunos">
+              <tr><td colspan="6" class="empty-state">Carregando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONVIDAR ALUNO -->
+    <div class="tab-content" id="tab-convidar">
+      <h1>CONVIDAR ALUNO</h1>
+      <p class="breadcrumb">Envie um convite para um atleta ou treinador se associar à sua equipe</p>
+
+      <div class="panel">
+        <div class="panel-header"><h2>Enviar Convite</h2></div>
+        <div class="panel-body">
+          <div class="form-grid">
+            <div class="form-group"><label>Email do Atleta / Treinador</label><input type="email" id="conviteEmail" placeholder="email@atleta.com"></div>
+            <div class="form-group"><label>Mensagem (opcional)</label><input type="text" id="conviteMensagem" placeholder="Ex: Junte-se à nossa equipe!"></div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-sm btn-primary" onclick="enviarConvite()">Enviar Convite</button>
+          </div>
+          <p id="conviteMsg" style="margin-top:10px;font-size:13px;display:none;"></p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><h2>Convites Enviados</h2></div>
+        <div class="panel-body">
+          <table>
+            <thead><tr><th>Email</th><th>Status</th><th>Enviado em</th></tr></thead>
+            <tbody id="tabelaConvites">
+              <tr><td colspan="3" class="empty-state">Carregando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- RELATÓRIOS -->
+    <div class="tab-content" id="tab-relatorios">
+      <h1>DESEMPENHO DA EQUIPE</h1>
+      <p class="breadcrumb">Veja os resultados dos seus alunos nas competições</p>
+
+      <div class="panel">
+        <div class="panel-header"><h2>📈 World Combat Rankings dos Alunos</h2></div>
+        <div class="panel-body">
+          <table>
+            <thead><tr><th>#</th><th>Atleta</th><th>Tipo</th><th>Vitórias</th><th>Derrotas</th><th>Pontos</th></tr></thead>
+            <tbody id="tabelaRankingAlunos">
+              <tr><td colspan="6" class="empty-state">Carregando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><h2>🏆 Inscrições em Competições</h2></div>
+        <div class="panel-body" id="inscricoesAlunos">
+          <p style="color:#555;">Carregando...</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer>© WECL - WORLD EXTREME COMBAT LEAGUE — All Rights Reserved</footer>
+
+<script src="i18n.js" defer></script>
+<script src="header-menu.js" defer></script>
+<script>
+const API = "http://localhost:3000";
+let token = localStorage.getItem("token");
+let user = null;
+let alunos = [];
+
+/*async function init() {
+  if (!token) return (window.location.href = "./login.html");
+  try {
+    const res = await fetch(`${API}/dashboard`, { headers: { Authorization: `Bearer ${token}` } });
+    const data = await res.json();
+    if (!res.ok || !["empresa","academia"].includes(data.user.tipo)) {
+      alert("Esta página é exclusiva para empresas e academias.");
+      return (window.location.href = "./login.html");
+    }
+    user = data.user;
+    document.getElementById("sidebarNome").textContent = user.nome;
+    document.getElementById("sidebarTipo").textContent = user.tipo === "academia" ? "Academia" : "Empresa";
+    document.getElementById("bemVindo").textContent = `OLÁ, ${user.nome.toUpperCase()}!`;
+    preencherDados();
+    carregarAlunos();
+    carregarConvites();
+  } catch {
+    window.location.href = "./login.html";
+  }
+}*/
+
+document.querySelectorAll(".sidebar nav a[data-tab]").forEach(link => {
+  link.addEventListener("click", e => {
+    e.preventDefault();
+    document.querySelectorAll(".sidebar nav a").forEach(a => a.classList.remove("active"));
+    link.classList.add("active");
+    document.querySelectorAll(".tab-content").forEach(t => t.classList.remove("active"));
+    document.getElementById(`tab-${link.dataset.tab}`).classList.add("active");
+  });
+});
+
+document.getElementById("btnLogout").addEventListener("click", e => {
+  e.preventDefault();
+  localStorage.removeItem("token");
+  window.location.href = "./login.html";
+});
+
+function preencherDados() {
+  document.getElementById("dNome").value = user.nome || "";
+  document.getElementById("dTipo").value = user.tipo || "academia";
+  document.getElementById("dEmail").value = user.email || "";
+  document.getElementById("dTelefone").value = user.telefone || "";
+  document.getElementById("dPais").value = user.pais || "";
+  document.getElementById("dCidade").value = user.cidade || "";
+  document.getElementById("dInstagram").value = user.instagram || "";
+  document.getElementById("dDescricao").value = user.objetivo || "";
+}
+
+async function salvarDados() {
+  const msg = document.getElementById("dadosMsg");
+  const data = {
+    nome: document.getElementById("dNome").value,
+    telefone: document.getElementById("dTelefone").value,
+    pais: document.getElementById("dPais").value,
+    cidade: document.getElementById("dCidade").value,
+    instagram: document.getElementById("dInstagram").value,
+    objetivo: document.getElementById("dDescricao").value,
+    website: document.getElementById("dWebsite").value,
+    num_atletas: document.getElementById("dNumAtletas").value
+  };
+  try {
+    const res = await fetch(`${API}/perfil`, {
+      method: "PUT", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify(data)
+    });
+    const result = await res.json();
+    msg.textContent = res.ok ? "✅ Dados salvos!" : (result.error || "Erro.");
+    msg.style.color = res.ok ? "green" : "red";
+    msg.style.display = "block";
+  } catch { msg.textContent = "Erro ao conectar."; msg.style.display = "block"; }
+}
+
+async function alterarSenha() {
+  const msg = document.getElementById("senhaMsg");
+  const senhaAtual = document.getElementById("senhaAtual").value;
+  const novaSenha = document.getElementById("novaSenha").value;
+  const confirmar = document.getElementById("confirmarNovaSenha").value;
+  if (novaSenha !== confirmar) { msg.textContent = "As senhas não coincidem."; msg.style.color = "red"; msg.style.display = "block"; return; }
+  try {
+    const res = await fetch(`${API}/perfil/senha`, {
+      method: "PUT", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ senhaAtual, novaSenha })
+    });
+    const result = await res.json();
+    msg.textContent = res.ok ? "✅ Senha alterada!" : (result.error || "Erro.");
+    msg.style.color = res.ok ? "green" : "red";
+    msg.style.display = "block";
+  } catch { msg.textContent = "Erro ao conectar."; msg.style.display = "block"; }
+}
+
+async function carregarAlunos() {
+  try {
+    const res = await fetch(`${API}/meus-alunos`, { headers: { Authorization: `Bearer ${token}` } });
+    alunos = await res.json();
+    renderAlunos(alunos);
+    renderRankingAlunos(alunos);
+
+    // Stats
+    document.getElementById("statAlunos").textContent = alunos.length;
+    document.getElementById("statLutadores").textContent = alunos.filter(a => a.tipo === "lutador").length;
+    document.getElementById("statTreinadores").textContent = alunos.filter(a => a.tipo === "treinador").length;
+    document.getElementById("statComps").textContent = alunos.reduce((acc, a) => acc + (a.competicoes_disputadas || 0), 0);
+
+    // Overview
+    const recentes = alunos.slice(0, 5);
+    document.getElementById("alunosRecentes").innerHTML = recentes.length
+      ? `<table><thead><tr><th>Nome</th><th>Tipo</th><th>País</th><th>Pontos</th></tr></thead><tbody>${
+          recentes.map(a => `<tr><td>${a.nome}</td><td><span class="badge badge-blue" style="text-transform:capitalize;">${a.tipo}</span></td><td>${a.pais||"—"}</td><td>${a.pontos||0}</td></tr>`).join("")
+        }</tbody></table>`
+      : `<p style="color:#555;text-align:center;">Nenhum aluno associado ainda. Solicite ao administrador ou convide pelo email.</p>`;
+  } catch {
+    document.getElementById("tabelaAlunos").innerHTML = `<tr><td colspan="6" class="empty-state">Erro ao carregar.</td></tr>`;
+  }
+}
+
+function renderAlunos(lista) {
+  const tbody = document.getElementById("tabelaAlunos");
+  if (!lista.length) { tbody.innerHTML = `<tr><td colspan="6" class="empty-state">Nenhum aluno encontrado.</td></tr>`; return; }
+  tbody.innerHTML = lista.map(a => `
+    <tr>
+      <td>${a.nome}${a.nickname ? ` <small style="color:#666">"${a.nickname}"</small>` : ""}</td>
+      <td><span class="badge badge-blue" style="text-transform:capitalize;">${a.tipo}</span></td>
+      <td>${a.pais || "—"}</td>
+      <td class="points">${a.pontos || 0}</td>
+      <td>${a.competicoes_disputadas || 0}</td>
+      <td><button class="btn-sm btn-danger" onclick="removerAluno(${a.assoc_id})">Remover</button></td>
+    </tr>
+  `).join("");
+}
+
+function renderRankingAlunos(lista) {
+  const tbody = document.getElementById("tabelaRankingAlunos");
+  const sorted = [...lista].sort((a, b) => (b.pontos || 0) - (a.pontos || 0));
+  if (!sorted.length) { tbody.innerHTML = `<tr><td colspan="6" class="empty-state">Nenhum dado disponível.</td></tr>`; return; }
+  const medalhas = ["🥇","🥈","🥉"];
+  tbody.innerHTML = sorted.map((a, i) => `
+    <tr>
+      <td>${i < 3 ? medalhas[i] : ""} ${i+1}</td>
+      <td>${a.nome}</td>
+      <td style="text-transform:capitalize;">${a.tipo}</td>
+      <td>${a.vitorias || 0}</td>
+      <td>${a.derrotas || 0}</td>
+      <td class="points">${a.pontos || 0}</td>
+    </tr>
+  `).join("");
+}
+
+document.getElementById("buscaAluno").addEventListener("input", function() {
+  const q = this.value.toLowerCase();
+  renderAlunos(alunos.filter(a => a.nome.toLowerCase().includes(q)));
+});
+
+document.getElementById("filtroTipoAluno").addEventListener("change", function() {
+  renderAlunos(this.value ? alunos.filter(a => a.tipo === this.value) : alunos);
+});
+
+async function removerAluno(assocId) {
+  if (!confirm("Remover este aluno da equipe? A conta dele não será deletada.")) return;
+  try {
+    await fetch(`${API}/admin/associacoes/${assocId}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });
+    carregarAlunos();
+  } catch { alert("Erro ao remover."); }
+}
+
+async function enviarConvite() {
+  const msg = document.getElementById("conviteMsg");
+  const email = document.getElementById("conviteEmail").value.trim();
+  const mensagem = document.getElementById("conviteMensagem").value.trim();
+  if (!email) { msg.textContent = "Informe o email."; msg.style.color = "red"; msg.style.display = "block"; return; }
+  try {
+    const res = await fetch(`${API}/convites`, {
+      method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ email, mensagem })
+    });
+    const result = await res.json();
+    msg.textContent = res.ok ? "✅ Convite enviado!" : (result.error || "Erro.");
+    msg.style.color = res.ok ? "green" : "red";
+    msg.style.display = "block";
+    if (res.ok) { document.getElementById("conviteEmail").value = ""; carregarConvites(); }
+  } catch { msg.textContent = "Erro ao conectar."; msg.style.display = "block"; }
+}
+
+async function carregarConvites() {
+  try {
+    const res = await fetch(`${API}/convites`, { headers: { Authorization: `Bearer ${token}` } });
+    const lista = await res.json();
+    const tbody = document.getElementById("tabelaConvites");
+    if (!lista.length) { tbody.innerHTML = `<tr><td colspan="3" class="empty-state">Nenhum convite enviado.</td></tr>`; return; }
+    const badges = { pendente: "badge-yellow", aceito: "badge-green", recusado: "badge-red" };
+    tbody.innerHTML = lista.map(c => `
+      <tr>
+        <td>${c.email}</td>
+        <td><span class="badge ${badges[c.status] || "badge-yellow"}" style="text-transform:capitalize;">${c.status}</span></td>
+        <td>${new Date(c.criado_em).toLocaleDateString("pt-BR")}</td>
+      </tr>
+    `).join("");
+  } catch {
+    document.getElementById("tabelaConvites").innerHTML = `<tr><td colspan="3" class="empty-state">Erro ao carregar.</td></tr>`;
+  }
+}
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WECL - Login</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsivo.css">
+  <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;600;700&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="./src/images/wecl_pro_favicon.ico">
+</head>
+
+<body>
+
+<header>
+  <a href="." class="logo"><img src="./src/images/Emblema dourado estilizado com letras entrelaçadas.png" alt="WECL Logo"></a>
+  <nav>
+    <a href="./sobre.html">Sobre</a>
+    <a href="./competicoes.html">Competições</a>
+    <a href="./rankings.html">World Combat Rankings</a>
+    <a href="./login.html">Login</a>
+    <a class="btn" href="./registrar.html">REGISTRAR</a>
+  </nav>
+</header>
+
+<section class="hero login-hero">
+  <div class="login-container">
+    <h1>LOGIN</h1>
+
+    <!-- Tipo de login -->
+    <div class="login-tabs">
+      <button class="tab active" data-type="cliente">Cliente</button>
+      <button class="tab" data-type="admin">Administrador</button>
+    </div>
+
+    <form id="loginForm">
+      <label>Email</label>
+      <input type="email" id="loginEmail" required>
+
+      <label>Senha</label>
+      <input type="password" id="loginSenha" required>
+
+      <!-- Campo extra para admin -->
+      <div class="admin-only" style="display:none;">
+        <label>Código de Segurança</label>
+        <input type="password" id="codigoAdmin" placeholder="Código admin">
+      </div>
+
+      <p id="loginErro" style="color:red; display:none;">Email ou senha inválidos.</p>
+
+      <button class="submit" type="submit">Entrar</button>
+    </form>
+
+    <p style="text-align:center; margin-top:16px;">
+      Não tem conta? <a href="./registrar.html">Registre-se aqui</a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  © WECL - WORLD EXTREME COMBAT LEAGUE
+</footer>
+
+<script src="i18n.js" defer></script>
+<script src="auth-header.js" defer></script>
+<script src="header-menu.js" defer></script>
+<script src="login.js"></script>
+
+</body>
+</html>
